@@ -1,0 +1,18 @@
+# Ignore raw Kaggle CSVs (download instructions in README.md)
+data/raw/*.csv
+data/raw/*.zip
+
+# Ignore Excel temporary lock files and backups
+~$*.xlsx
+~$*.xlsm
+*.tmp
+
+# Ignore secrets and OS clutter
+.env
+.DS_Store
+Thumbs.db
+
+# Ignore personal learning guides and pre-analysis predictions
+plan/
+logs/PREDICTIONS.md
+PROJECT_MASTER_PLAN.md

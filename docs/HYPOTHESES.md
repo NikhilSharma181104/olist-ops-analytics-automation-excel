@@ -1,0 +1,10 @@
+# Hypotheses Register (Written Before Analysis)
+
+> **Rule:** Every hypothesis states the expected direction, segment, metric, and what would prove us WRONG (kill criterion). Verdicts are filled on Day 4 after statistical testing.
+
+| ID | Hypothesis (Testable Statement) | Written Before Data? | Method We Will Use (Day 4) | Test / Evidence (Fill Day 4) | Verdict (Supported / Rejected / Unclear) |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| **H1** | Because late deliveries break customer expectations, orders delivered **after** `order_estimated_delivery_date` will have a **significantly higher 1–2★ review rate** (by at least 20 percentage points) and longer average delivery time for 1–2★ orders than 4–5★ orders. **Kill criterion:** `p >= 0.05` in Welch's t-test / Chi-Square OR gap < 5 percentage points. | Yes | Welch's t-test (delivery days: 1–2★ vs 4–5★) + Chi-Square (Late flag vs Bad review) | *Pending Day 4* | *Pending* |
+| **H2** | Because logistics delays are driven by specific long-haul corridors, **≤ 20% of customer states / seller-to-customer lanes account for ≥ 50% of all late deliveries** (Pareto concentration). **Kill criterion:** Top 20% lanes account for < 35% of late orders. | Yes | Pareto 80/20 table + Concentration ratio | *Pending Day 4* | *Pending* |
+| **H3** | Because shipping heavy or bulky low-ticket goods across Brazil is costly, **freight-to-price ratio exceeds 30%** in low-ticket/bulky categories, disproportionately eating unit margin compared to high-ticket categories like watches/computers. **Kill criterion:** Median freight-to-price ratio differs by < 5 percentage points across top/bottom price tiers. | Yes | Category summary DAX + quantile comparison | *Pending Day 4* | *Pending* |
+| **H4** | Because Olist's promised dates are unevenly calibrated across states, **adding a targeted buffer of +2 to +4 days** on high-delay lanes reduces SLA breach penalties more than the minor drop in promise-speed score. **Kill criterion:** Solver finds zero net gain from buffer adjustment under our penalty assumptions. | Yes | What-If Sensitivity + Excel Solver | *Pending Day 4* | *Pending* |

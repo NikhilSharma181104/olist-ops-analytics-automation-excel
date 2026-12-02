@@ -1,0 +1,13 @@
+# Raw dataset downloads (see README.md for reproduction steps)
+data/raw/*.csv
+data/raw/*.zip
+
+# Excel temporary lock files and backups
+~$*.xlsx
+~$*.xlsm
+*.tmp
+
+# OS and environment files
+.env
+.DS_Store
+Thumbs.db

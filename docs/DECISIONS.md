@@ -1,0 +1,9 @@
+# Decision Log — T1 (Olist Operations War-Room)
+
+> **Purpose:** Records every architecture, tool, metric, and modeling choice (and why alternatives were rejected) so you can defend every choice in interviews.
+
+| Date | Decision | Options Considered | Evidence / Reason | What Would Change My Mind |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-03 | **Use Path A (Power Pivot Star Schema + DAX)** based on Office 2021 Student environment check | Path A (Power Pivot Data Model + DAX) vs. Path B (Pre-merged flat Power Query Fact sheets) | Verified in Excel `COM Add-ins`: `Microsoft Power Pivot for Excel` is installed and checked (`Load at Startup`). Enables true `1 : Many` Star Schema, `DISTINCTCOUNT`, `CALCULATE`, and `USERELATIONSHIP` on Purchase vs. Delivered dates without duplicating tables. | Only if Power Pivot add-in failed to load or crashed on refresh. |
+| 2026-12-03 | **Use real, uncleaned 9-table Olist dataset** instead of a single flat retail CSV | Single flat CSV vs. 9-table Olist dataset (`olistbr/brazilian-ecommerce`) | Verified all 9 CSVs in `data/raw/`. Olist provides ~99.4k orders, real missing timestamps, 1M+ geolocation rows, and split-payment/review fan-out traps—far stronger portfolio proof. | If public Kaggle access were unavailable. |
+| 2026-12-03 | **Exclude `data/raw/*.csv` from Git** via `.gitignore` | Commit raw CSVs to Git vs. `.gitignore` + Kaggle download instructions | `olist_geolocation_dataset.csv` alone is >1M rows (~60 MB); keeping raw CSVs out of Git avoids repo bloat while keeping `README.md` reproducible. | Only if total raw data were <5 MB. |

@@ -11,3 +11,6 @@ data/raw/*.zip
 .env
 .DS_Store
 Thumbs.db
+
+#Folder
+_T1_Private_Study_Notes/
